@@ -10,6 +10,7 @@ export const viewStyles = StyleSheet.create({
   login: {
     flex: 1,
     padding: 24,
+    backgroundColor: '#FFFDF0',
   },
 
   userInfo: {
