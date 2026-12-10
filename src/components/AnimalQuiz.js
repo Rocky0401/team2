@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import Header from './Header';
 import Board from './Board';
 import Answer from './Answer';
+import { useQuiz } from '../context/QuizContext';
 
 const ANIMALS = ['사자', '호랑이', '기린', '토끼', '강아지', '고양이', '코끼리', '펭귄'];
 const OTHERS = ['개나리', '사과', '철쭉', '코스모스', '키위', '장미', '바나나', '민들레'];
@@ -38,6 +39,7 @@ const makeQuiz = () => {
 const AnimalQuiz = ({ onPrev, onNext, onAnswer }) => {
   const [words, setWords] = useState(makeQuiz);
   const [inputText, setInputText] = useState('');
+  const { setResult } = useQuiz();
 
   const _handleChangeText = text => {
     setInputText(text);
@@ -55,9 +57,7 @@ const AnimalQuiz = ({ onPrev, onNext, onAnswer }) => {
       uniqueAnswers.length === 4 &&
       uniqueAnswers.every(word => answerAnimals.includes(word));
 
-    if (onAnswer) {
-      onAnswer(isCorrect);
-    }
+    setResult('animal', isCorrect);
   };
 
   const _handlePrev = () => {
@@ -79,9 +79,7 @@ const AnimalQuiz = ({ onPrev, onNext, onAnswer }) => {
   const _handleRestart = () => {
     setWords(makeQuiz());
     setInputText('');
-    if (onAnswer) {
-      onAnswer(false);
-    }
+    setResult('animal', false);
   };
 
   return (

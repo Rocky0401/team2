@@ -11,6 +11,7 @@ const QuizContext = createContext(null);
 export function QuizProvider({ children }) {
   const [answers, setAnswers] = useState({});
   const [correctAnswers, setCorrectAnswers] = useState({});
+  const [results, setResults] = useState({});
 
   const setAnswer = useCallback((questionId, answer) => {
     setAnswers((prev) => ({
@@ -26,9 +27,17 @@ export function QuizProvider({ children }) {
     }));
   }, []);
 
+  const setResult = useCallback((questionId, isCorrect) => {
+    setResults((prev) => ({
+      ...prev,
+      [questionId]: isCorrect,
+    }));
+  }, []);
+
   const resetAnswers = useCallback(() => {
     setAnswers({});
     setCorrectAnswers({});
+    setResults({});
   }, []);
 
   return (
@@ -36,8 +45,10 @@ export function QuizProvider({ children }) {
       value={{
         answers,
         correctAnswers,
+        results,
         setAnswer,
         setCorrectAnswer,
+        setResult,
         resetAnswers,
       }}
     >
