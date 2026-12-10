@@ -4,6 +4,7 @@ import { viewStyles } from './Styles';
 import { images } from './images';
 import Login from './components/Login';
 import ShapeProblem from './components/ShapeProblem';
+import { useQuiz } from './context/QuizContext';
 
 const direction1 = '△와 ◎와 같은 모양을 찾아 선택해주세요.(중복 선택 가능)';
 const direction2 = '☆와 ↗와 같은 모양을 찾아 선택해주세요.(중복 선택 가능)';
@@ -83,6 +84,7 @@ export default function ShapeQuiz({ firstPage, onPrev, onNext }) {
   const [problem1, setProblem1] = useState(mix(shapes1));
   const [problem2, setProblem2] = useState(mix(shapes2));
   const [answers, setAnswers] = useState({ shape1: false, shape2: false });
+  const { setResult } = useQuiz();
 
   const setAnswer = (id, value) => {
     const newAnswer = { shape1: answers.shape1, shape2: answers.shape2 };
@@ -100,13 +102,19 @@ export default function ShapeQuiz({ firstPage, onPrev, onNext }) {
   const toggleShape1 = id => {
     const newShape = toggle(problem1, id);
     setProblem1(newShape);
-    setAnswer('shape1', isCorrect(newShape));
+    
+    const result = isCorrect(newShape);
+    setAnswer('shape1', result);
+    setResult('shape1', result);
   };
 
   const toggleShape2 = id => {
     const newShape = toggle(problem2, id);
     setProblem2(newShape);
-    setAnswer('shape2', isCorrect(newShape));
+
+    const result = isCorrect(newShape);
+    setAnswer('shape2', result);
+    setResult('shape2', result);
   };
 
   return (
